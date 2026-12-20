@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+---
+<main id="main">
+    <article class="post">
+      <header class="page-head post-head">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="kicker"><span class="dot" aria-hidden="true"></span>Booth notes</p>
+          <h1>{{ title }}</h1>
+          <p class="lead">{{ description }}</p>
+          <p class="post-meta"><span>Sublevel Audio</span><span>{{ page.date | postDate }}</span></p>
+        </div>
+      </header>
+
+      <div class="wrap post-lead">
+        <img src="{{ ('/assets/' + cover) | url }}" alt="{{ alt }}" width="800" height="600">
+      </div>
+
+      <div class="wrap">
+        <div class="post-body">
+          {{ content | safe }}
+        </div>
+        <a class="link-arrow post-back" href="{{ '/blog/' | url }}">← Back to the blog</a>
+      </div>
+    </article>
+  </main>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500&family=Fragment+Mono&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ '/assets/css/styles.css' | url }}">
+<script src="{{ '/assets/js/main.js' | url }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header__inner">
+      <a class="logo" href="{{ '/' | url }}" aria-label="Sublevel Audio, home">
+        <svg class="logo__mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M12 1.5a10.5 10.5 0 0 1 0 21 6 10.5 0 0 0 0-21z"/></svg>
+        <span>sublevel</span>
+      </a>
+      <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false"><span class="sr-only">Menu</span><span class="menu-btn__bars" aria-hidden="true"></span></button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <ul>
+          <li><a href="{{ '/' | url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Sounds</a></li>
+          <li><a href="{{ '/' | url }}#tools">DJ tools</a></li>
+          <li><a href="{{ '/pricing/' | url }}"{% if page.url == '/pricing/' %} aria-current="page"{% endif %}>Pricing</a></li>
+          <li><a href="{{ '/about/' | url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
+          <li><a href="{{ '/blog/' | url }}"{% if page.url == '/blog/' or pagination %} aria-current="page"{% endif %}>Blog</a></li>
+          <li><a href="{{ '/contact/' | url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a></li>
+          <li class="nav__cta"><a href="{{ '/pricing/' | url }}"{% if page.url == '/pricing/' %} aria-current="page"{% endif %}>Start with 100 free credits</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary btn--small header__cta" href="{{ '/pricing/' | url }}">Start free</a>
+    </div>
+  </header>
+{{ content | safe }}
+<footer class="site-footer">
+    <div class="wrap footer__grid">
+      <div class="footer__blurb">
+        <a class="logo" href="{{ '/' | url }}" aria-label="Sublevel Audio, home">
+          <svg class="logo__mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M12 1.5a10.5 10.5 0 0 1 0 21 6 10.5 0 0 0 0-21z"/></svg>
+          <span>sublevel</span>
+        </a>
+        <p>A label and collective of club producers making royalty-free sample packs and DJ tools. Recorded in Rotterdam and Montréal, after dark.</p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__head">Sounds</p>
+        <a href="{{ '/' | url }}#packs">New packs</a>
+        <a href="{{ '/' | url }}#packs">Genres</a>
+        <a href="{{ '/pricing/' | url }}">Single packs</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__head">Booth</p>
+        <a href="{{ '/' | url }}#tools">Camelot wheel</a>
+        <a href="{{ '/' | url }}#tools">Key finder</a>
+        <a href="{{ '/' | url }}#tools">Stem splitter</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__head">Company</p>
+        <a href="{{ '/about/' | url }}">About</a>
+        <a href="{{ '/pricing/' | url }}">Pricing</a>
+        <a href="{{ '/pricing/' | url }}#faq">Licence</a>
+        <a href="{{ '/blog/' | url }}">Blog</a>
+        <a href="{{ '/contact/' | url }}">Contact</a>
+      </div>
+    </div>
+    <div class="wrap footer__base">
+      <p>© {{ build.year }} Sublevel Audio B.V. All sounds royalty-free.</p>
+      <p class="mono">Made after dark · 51.92° N</p>
+    </div>
+    <p class="theme-credit">Free theme by <a href="https://dreamr-design.github.io/dreamr-web" rel="noopener">Dreamr</a>. Built with <a href="https://chatsy.ai" rel="noopener">Chatsy AI chat</a> and <a href="https://slapform.com" rel="noopener">Slapform forms</a>.</p>
+  </footer>
+{% if site.chatsy_agent_id %}
+<script src="https://cdn.jsdelivr.net/npm/chatsy@latest/dist/chatsy.min.js" data-agent-id="{{ site.chatsy_agent_id }}" data-button-background-color="#ff5a3c" data-button-text-color="#000000"></script>
+{% endif %}
+{% if site.slapform_form_id %}
+<script src="https://cdn.jsdelivr.net/npm/slapform@latest/dist/slapform.min.js" defer></script>
+{% endif %}
+
+</body>
+</html>
